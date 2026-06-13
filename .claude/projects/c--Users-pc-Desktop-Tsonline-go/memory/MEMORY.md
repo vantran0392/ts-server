@@ -1,0 +1,1 @@
+- [Quest System Fix](quest-system-fix.md) — NPC quest dialog not loading fix

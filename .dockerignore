@@ -1,0 +1,16 @@
+.git
+.gitignore
+*.md
+*.db
+*.suo
+*.csproj
+*.sln
+bin/
+obj/
+Properties/
+Server_TS_Online/
+Server_TS_Online.My/
+*.resources
+app.config
+Class*.cs
+Form0.cs

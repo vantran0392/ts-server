@@ -1,0 +1,28 @@
+services:
+  tsonline-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tsonline-server
+    restart: unless-stopped
+    ports:
+      - "6414:6414/tcp"
+    environment:
+      TS_PORT: "6414"
+      TS_DB: "/app/data/server.db"
+      TS_ACCOUNT_DB: "/app/member/vn10000.db"
+      TS_DATA_DIR: "/app/data"
+    volumes:
+      # Data files (txt, ini) — read-only, no POSIX locking needed → bind mount OK
+      - ./data:/app/data:ro
+      # Member DB — Docker volume (NOT bind mount!) because Docker Desktop Windows
+      # gRPC FUSE doesn't support POSIX file locking required by SQLite.
+      - member_db:/app/member
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  member_db:
